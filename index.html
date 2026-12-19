@@ -191,7 +191,21 @@ let trVoice=null;
 function pickVoice(){try{const v=speechSynthesis.getVoices();trVoice=v.find(x=>/^tr/i.test(x.lang))||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 function say(t,force){if(!st.voice&&!force)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=.92;u.pitch=.95;speechSynthesis.speak(u)}catch(e){}}
-function sayQ(t){if(!st.voice)return;try{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+// ---------- voice: recorded clips in audio/, phone voice as fallback ----------
+const SCRIPT={"00": "Günaydın. Svebo Tai Chi'ye hoş geldin. Ayaklarını yere bas, omuzlarını bırak. Önündeki birkaç dakika sadece senin. Başlıyoruz.", "01": "Wuji duruşu. Ayaklarını kalça genişliğinde aç, dizlerini hafifçe bük. Omuzların aşağıda, çenen hafifçe içeride. Burnundan yavaşça nefes al, karnın genişlesin. Ve yavaşça ver.", "02": "Boyun gevşetme. Nefes alırken başını yavaşça bir omzuna doğru eğ. Nefes verirken diğer omzuna. Omuzların sabit ve gevşek kalsın.", "03": "Omuz çevirme. Nefes alırken omuzlarını kulaklarına doğru kaldır. Nefes verirken geriye ve aşağıya bırak. Kolların ağır ve serbest.", "04": "Kalça çemberleri. Ellerini beline koy. Kalçanla yavaş, geniş çemberler çiz. Sürenin yarısında yön değiştir. Üst gövden dik ve sakin.", "05": "Diz çemberleri. Ayaklarını birleştir, hafifçe çömel, ellerini dizlerinin üstüne koy. Dizlerinle küçük çemberler çiz. Sürenin yarısında yön değiştir. Topukların yerde kalsın.", "06": "Gövde döndürme. Ayaklarını omuz genişliğinde aç. Belinden sağa ve sola dön. Kolların bir ip gibi gövdene sarılsın. Hareketi bel başlatır, kollar sadece takip eder.", "07": "Başlangıç hareketi. Nefes alırken kollarını öne doğru, omuz hizasına kadar yükselt. Bileklerin gevşek. Nefes verirken dizlerini hafifçe bükerek ellerini karın hizasına indir.", "08": "Gökyüzünü tutmak. Ellerin karnının önünde, avuçların yukarı bakıyor. Nefes alırken avuçlarını göğsünden geçirip başının üstüne it ve uzan. Nefes verirken kollarını yanlardan aşağı indir.", "09": "Okçu. Ayaklarını geniş aç ve at duruşunda çömel. Nefes alırken bir kolunu yana uzat, işaret parmağın yukarıda. Diğer elin yayı gerer gibi omzuna çekilsin. Nefes verirken ortada topla. Her nefeste taraf değiştir.", "10": "Göğü ve yeri ayırmak. Nefes alırken bir avucun başının üstünden gökyüzüne itsin, diğeri kalçanın yanından yere bastırsın. Nefes verirken ellerin karnında buluşsun. Her nefeste taraf değiştir.", "11": "Bulut elleri. Ağırlığını yavaşça bir bacağından diğerine aktar. Üstteki elin yüz hizasında bir bulut gibi süzülsün, alttaki elin karın hizasında. Gözlerin üstteki eli izlesin.", "12": "Yeleyi ayırmak. Ellerinle bir top tutar gibi bir tarafta topla. Ağırlığını açılan yöne aktarırken üstteki kolun çapraz yukarı açılsın, alttaki elin kalçanın yanına insin. Her nefeste taraf değiştir.", "13": "Altın horoz. Ağırlığını bir bacağına ver. Nefes alırken karşı dizini ve aynı taraftaki elini yukarı kaldır, diğer elin aşağı bastırsın. Nefes verirken indir. Gözlerini sabit bir noktaya ver. Her nefeste taraf değiştir.", "14": "Kapanış. Nefes alırken kollarını yanlardan geniş bir yay çizerek başının üstüne kaldır. Nefes verirken avuçlarını yüzünün önünden aşağı indir ve göbeğinin altında birleştir. Son nefeste gözlerini kapat.", "s02": "Sıradaki: Boyun gevşetme.", "s03": "Sıradaki: Omuz çevirme.", "s04": "Sıradaki: Kalça çemberleri.", "s05": "Sıradaki: Diz çemberleri.", "s06": "Sıradaki: Gövde döndürme.", "s07": "Sıradaki: Başlangıç hareketi.", "s08": "Sıradaki: Gökyüzünü tutmak.", "s09": "Sıradaki: Okçu.", "s10": "Sıradaki: Göğü ve yeri ayırmak.", "s11": "Sıradaki: Bulut elleri.", "s12": "Sıradaki: Yeleyi ayırmak.", "s13": "Sıradaki: Altın horoz.", "s14": "Sıradaki: Kapanış.", "devam": "Devam ediyoruz.", "99": "Program tamamlandı. Sevgin ve enerjin bol olsun."};
+const pad=n=>String(n).padStart(2,'0');
+const A=new Audio();A.preload='auto';let q=[],gen=0;
+function tts(t,cb){try{const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=.92;u.pitch=.95;if(cb){u.onend=cb;u.onerror=cb}speechSynthesis.speak(u)}catch(e){cb&&cb()}}
+function hush(){gen++;q=[];try{A.pause()}catch(e){}A.onended=A.onerror=null;try{speechSynthesis.cancel()}catch(e){}}
+function step(g){
+  if(g!==gen)return;const k=q.shift();if(!k)return;
+  let fell=false;const done=()=>{if(g===gen)step(g)};
+  const fb=()=>{if(fell||g!==gen)return;fell=true;A.onended=A.onerror=null;tts(SCRIPT[k],done)};
+  A.onended=done;A.onerror=fb;A.src='audio/'+k+'.mp3';
+  const pr=A.play();if(pr&&pr.catch)pr.catch(fb);
+}
+function voice(keys){if(!st.voice)return;hush();q=keys.slice();step(gen)}
+function voiceAdd(k){if(!st.voice)return;const busy=q.length||!A.paused||(()=>{try{return speechSynthesis.speaking}catch(e){return false}})();if(busy)q.push(k);else voice([k])}
 
 async function wake(on){try{if(on&&!wl&&navigator.wakeLock){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',()=>wl=null)}else if(!on&&wl){await wl.release();wl=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run)wake(true)});
@@ -220,7 +234,7 @@ function setPlay(){
   $('play').setAttribute('aria-label',run?'Duraklat':'Başlat');
   $('pi').innerHTML=run?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M7 4v16l13-8z"/>';
 }
-function announce(){const m=M[idx];bell();say(`${m.n}. ${m.h}`)}
+function announce(){bell();voice([pad(idx+1)])}
 function go(i,speak){
   idx=Math.max(0,Math.min(M.length-1,i));el=0;lastHalf=-1;said5=false;info();
   if(run&&speak)announce();
@@ -228,7 +242,7 @@ function go(i,speak){
 function finish(){
   run=false;setPlay();wake(false);el=dur(idx);tick();
   $('donecard').style.display='block';$('breath').textContent='Program tamamlandı';
-  bell();setTimeout(bell,1400);say('Program tamamlandı. Sevgin ve enerjin bol olsun.');
+  bell();setTimeout(bell,1400);voice(['99']);
   try{const k='tc-days',d=JSON.parse(localStorage.getItem(k)||'[]'),n=new Date(),t=`${n.getFullYear()}-${n.getMonth()+1}-${n.getDate()}`;if(!d.includes(t))d.push(t);localStorage.setItem(k,JSON.stringify(d.slice(-400)))}catch(e){}
   streak();started=false;list();
 }
@@ -245,7 +259,7 @@ function loop(now){
   if(run){
     el+=dt;
     const d=dur(idx);
-    if(!said5&&d-el<=6&&idx<M.length-1){said5=true;sayQ(`Sıradaki: ${M[idx+1].n}`)}
+    if(!said5&&d-el<=6&&idx<M.length-1){said5=true;voiceAdd('s'+pad(idx+2))}
     if(el>=d){if(idx<M.length-1){go(idx+1,true)}else finish()}
     if(run){
       const h=pose(idx,el);
@@ -261,10 +275,10 @@ $('play').onclick=()=>{
   $('donecard').style.display='none';
   if(!run){
     const first=!started;run=true;started=true;setPlay();wake(true);
-    if(first&&el===0){say('Hoş geldin. Ayaklarını yere bas, omuzlarını bırak. Başlıyoruz.',false);setTimeout(()=>{if(run&&idx===0&&el<3)announce()},3200)}
-    else{$('breath').textContent='Devam';say('Devam',false)}
+    if(first&&el===0){bell();voice(['00',pad(idx+1)])}
+    else{$('breath').textContent='Devam';voice(['devam'])}
     list();
-  }else{run=false;setPlay();wake(false);$('breath').textContent='Duraklatıldı';try{speechSynthesis.cancel()}catch(e){}}
+  }else{run=false;setPlay();wake(false);$('breath').textContent='Duraklatıldı';hush()}
 };
 $('next').onclick=()=>{if(idx<M.length-1)go(idx+1,true)};
 $('prev').onclick=()=>{go(el>4?idx:idx-1,true)};
@@ -273,7 +287,7 @@ $('m10').onclick=()=>{st.mode=10;save();el=Math.min(el,dur(idx)-1);info()};
 const coach=c=>{st.coach=c;save();preload();info();pose(idx,run?el:idleT)};
 $('cf').onclick=()=>coach('f');$('cm').onclick=()=>coach('m');
 $('m15').onclick=()=>{st.mode=15;save();info()};
-$('voice').onclick=()=>{st.voice=!st.voice;save();info();if(st.voice)say('Sesli koç açık',true);else try{speechSynthesis.cancel()}catch(e){}};
+$('voice').onclick=()=>{st.voice=!st.voice;save();info();if(st.voice)say('Sesli koç açık',true);else hush()};
 $('bvoice').onclick=()=>{st.bvoice=!st.bvoice;save();info();if(st.bvoice)tone(440,.8,.08)};
 
 // keep place across page reloads
