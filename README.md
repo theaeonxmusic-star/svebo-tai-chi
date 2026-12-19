@@ -1,4 +1,6 @@
-# Sabah Tai Chi
+# Svebo Tai Chi
+
+*Svebo: Sevgin Ve Enerjin Bol Olsun.*
 
 Her sabah için 10–15 dakikalık, sesli yönlendirmeli Tai Chi ve Qigong programı. Telefonun ana ekranına eklenebilen ve ilk açılıştan sonra internetsiz çalışan bir web uygulaması.
 
