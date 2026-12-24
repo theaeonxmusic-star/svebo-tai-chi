@@ -1,0 +1,226 @@
+[
+ {
+  "coach": "kadin",
+  "no": "01",
+  "slug": "wuji",
+  "hareket": "Wuji duruşu",
+  "type": "loop",
+  "output": "kadin_01.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "02",
+  "slug": "boyun",
+  "hareket": "Boyun gevşetme",
+  "type": "loop",
+  "output": "kadin_02.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "03",
+  "slug": "omuz",
+  "hareket": "Omuz çevirme",
+  "type": "loop",
+  "output": "kadin_03.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "04",
+  "slug": "kalca",
+  "hareket": "Kalça çemberleri",
+  "type": "loop",
+  "output": "kadin_04.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "05",
+  "slug": "diz",
+  "hareket": "Diz ve bilek çemberleri",
+  "type": "loop",
+  "output": "kadin_05.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "06",
+  "slug": "govde",
+  "hareket": "Gövde döndürme",
+  "type": "loop",
+  "output": "kadin_06.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "07",
+  "slug": "baslangic",
+  "hareket": "Başlangıç hareketi (Qi Shi)",
+  "type": "pingpong",
+  "output": "kadin_07.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "08",
+  "slug": "gokyuzu",
+  "hareket": "Gökyüzünü tutmak",
+  "type": "pingpong",
+  "output": "kadin_08.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "09",
+  "slug": "okcu",
+  "hareket": "Okçu",
+  "type": "loop",
+  "output": "kadin_09.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "10",
+  "slug": "gok_yer",
+  "hareket": "Göğü ve yeri ayırmak",
+  "type": "pingpong",
+  "output": "kadin_10.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "11",
+  "slug": "bulut",
+  "hareket": "Bulut elleri",
+  "type": "loop",
+  "output": "kadin_11.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "12",
+  "slug": "yele",
+  "hareket": "Yeleyi ayırmak",
+  "type": "loop",
+  "output": "kadin_12.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "13",
+  "slug": "horoz",
+  "hareket": "Altın horoz",
+  "type": "pingpong",
+  "output": "kadin_13.mp4"
+ },
+ {
+  "coach": "kadin",
+  "no": "14",
+  "slug": "kapanis",
+  "hareket": "Kapanış",
+  "type": "loop",
+  "output": "kadin_14.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "01",
+  "slug": "wuji",
+  "hareket": "Wuji duruşu",
+  "type": "loop",
+  "output": "erkek_01.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "02",
+  "slug": "boyun",
+  "hareket": "Boyun gevşetme",
+  "type": "loop",
+  "output": "erkek_02.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "03",
+  "slug": "omuz",
+  "hareket": "Omuz çevirme",
+  "type": "loop",
+  "output": "erkek_03.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "04",
+  "slug": "kalca",
+  "hareket": "Kalça çemberleri",
+  "type": "loop",
+  "output": "erkek_04.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "05",
+  "slug": "diz",
+  "hareket": "Diz ve bilek çemberleri",
+  "type": "loop",
+  "output": "erkek_05.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "06",
+  "slug": "govde",
+  "hareket": "Gövde döndürme",
+  "type": "loop",
+  "output": "erkek_06.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "07",
+  "slug": "baslangic",
+  "hareket": "Başlangıç hareketi (Qi Shi)",
+  "type": "pingpong",
+  "output": "erkek_07.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "08",
+  "slug": "gokyuzu",
+  "hareket": "Gökyüzünü tutmak",
+  "type": "pingpong",
+  "output": "erkek_08.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "09",
+  "slug": "okcu",
+  "hareket": "Okçu",
+  "type": "loop",
+  "output": "erkek_09.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "10",
+  "slug": "gok_yer",
+  "hareket": "Göğü ve yeri ayırmak",
+  "type": "pingpong",
+  "output": "erkek_10.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "11",
+  "slug": "bulut",
+  "hareket": "Bulut elleri",
+  "type": "loop",
+  "output": "erkek_11.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "12",
+  "slug": "yele",
+  "hareket": "Yeleyi ayırmak",
+  "type": "loop",
+  "output": "erkek_12.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "13",
+  "slug": "horoz",
+  "hareket": "Altın horoz",
+  "type": "pingpong",
+  "output": "erkek_13.mp4"
+ },
+ {
+  "coach": "erkek",
+  "no": "14",
+  "slug": "kapanis",
+  "hareket": "Kapanış",
+  "type": "loop",
+  "output": "erkek_14.mp4"
+ }
+]

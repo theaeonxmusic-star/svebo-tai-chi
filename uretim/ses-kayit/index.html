@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Svebo ses kayıt metni</title>
+<meta name="claude:search" content="Svebo Tai Chi uygulamasının sesli koç anlatımı için kayıt metni. Her satır bir ses dosyasına karşılık gelir; okundukça işaretlenir ve ilerleme sayılır. Seslendirme senaryosu, kayıt listesi ve kayıt kılavuzu.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3efe8,#13202b);--panel:light-dark(#e6e0d5,#1d2e3c);--ink:light-dark(#13202b,#f1ece3);--mute:light-dark(#5a6168,#9fb0bd);--acc:#e2553b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:680px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:34px;line-height:1.05;margin:8px 0 4px}
+.tag{color:var(--acc);font-weight:600;margin:0 0 12px}
+.prog{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:8px;border-radius:4px;background:color-mix(in srgb,var(--ink) 14%,transparent);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.cnt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+details{background:var(--panel);border-radius:14px;padding:4px 16px;margin:8px 0 16px}
+summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}
+details ul{margin:4px 0 12px;padding-left:20px}details li{margin:6px 0}
+h2{font-size:22px;margin:26px 0 8px}
+.card{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;padding:14px 12px;border-radius:14px;margin:0 0 8px;background:var(--panel)}
+.card.done{opacity:.5}
+.ck{width:44px;height:44px;border-radius:50%;border:2px solid var(--acc);background:none;display:grid;place-items:center;cursor:pointer;color:#fff;font:inherit;font-weight:800}
+.card.done .ck{background:var(--acc)}
+.ck:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.meta{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;margin-bottom:4px}
+.file{font-weight:800;color:var(--acc)}
+.lab{color:var(--mute);font-size:15px}
+.txt{font-size:21px;line-height:1.45;margin:0}
+.reset{margin-top:20px;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>Svebo ses kayıt metni</h1>
+<p class="tag">30 kısa kayıt · Sevgin ve enerjin bol olsun</p>
+<div class="prog"><div class="bar"><i id="bar"></i></div><span class="cnt" id="cnt">0 / 30</span></div>
+
+<details open>
+<summary>Kayıttan önce oku</summary>
+<ul>
+<li><b>Ses tonu:</b> Sakin, sıcak, gülümseyen bir ses. Normal konuşmandan biraz yavaş oku ve noktalarda bir nefeslik dur. Oyunculuk yapma; karşında biri hareket ediyormuş gibi konuş.</li>
+<li><b>Süre:</b> Hareket anlatımlarının her biri 25 saniyeyi geçmesin. 10 dakikalık programda en kısa hareket 30 saniye sürüyor.</li>
+<li><b>Ortam:</b> Yankısız bir oda; kıyafet dolu bir dolabın önü bile iyi sonuç verir. Mikrofonla aranda yaklaşık bir karış mesafe olsun ve kayıt boyunca bu mesafeyi değiştirme. Mümkünse hepsini aynı gün, aynı oturumda kaydet ki ton tutarlı olsun.</li>
+<li><b>Format:</b> WAV, 48 kHz, 24 bit, mono. Her satırın başında ve sonunda yarım saniye sessizlik bırak; kırpmayı ben yaparım.</li>
+<li><b>Dosya adı:</b> Her satırın solundaki kırmızı ad, ör. <b>00.wav</b>, <b>01.wav</b>, <b>s02.wav</b>, <b>devam.wav</b>.</li>
+<li><b>İşleme:</b> Kuru gönder ya da Logic'te hafif bir işleme yap (alçak frekans kesme, hafif de-esser). Yankı ekleme. Ses seviyesini telefon için ben eşitlerim.</li>
+<li><b>Gönderme:</b> Hepsini bir zip'e koyup bu sohbete yükle.</li>
+</ul>
+</details>
+
+<div id="list"></div>
+<button class="reset" id="reset">İşaretleri temizle</button>
+</main>
+<script>
+{
+const R=[{"k": "00", "l": "Karşılama", "t": "Günaydın. Svebo Tai Chi'ye hoş geldin. Ayaklarını yere bas, omuzlarını bırak. Önündeki birkaç dakika sadece senin. Başlıyoruz."}, {"k": "01", "l": "Wuji duruşu", "t": "Wuji duruşu. Ayaklarını kalça genişliğinde aç, dizlerini hafifçe bük. Omuzların aşağıda, çenen hafifçe içeride. Burnundan yavaşça nefes al, karnın genişlesin. Ve yavaşça ver."}, {"k": "02", "l": "Boyun gevşetme", "t": "Boyun gevşetme. Nefes alırken başını yavaşça bir omzuna doğru eğ. Nefes verirken diğer omzuna. Omuzların sabit ve gevşek kalsın."}, {"k": "03", "l": "Omuz çevirme", "t": "Omuz çevirme. Nefes alırken omuzlarını kulaklarına doğru kaldır. Nefes verirken geriye ve aşağıya bırak. Kolların ağır ve serbest."}, {"k": "04", "l": "Kalça çemberleri", "t": "Kalça çemberleri. Ellerini beline koy. Kalçanla yavaş, geniş çemberler çiz. Sürenin yarısında yön değiştir. Üst gövden dik ve sakin."}, {"k": "05", "l": "Diz ve bilek çemberleri", "t": "Diz çemberleri. Ayaklarını birleştir, hafifçe çömel, ellerini dizlerinin üstüne koy. Dizlerinle küçük çemberler çiz. Sürenin yarısında yön değiştir. Topukların yerde kalsın."}, {"k": "06", "l": "Gövde döndürme", "t": "Gövde döndürme. Ayaklarını omuz genişliğinde aç. Belinden sağa ve sola dön. Kolların bir ip gibi gövdene sarılsın. Hareketi bel başlatır, kollar sadece takip eder."}, {"k": "07", "l": "Başlangıç hareketi", "t": "Başlangıç hareketi. Nefes alırken kollarını öne doğru, omuz hizasına kadar yükselt. Bileklerin gevşek. Nefes verirken dizlerini hafifçe bükerek ellerini karın hizasına indir."}, {"k": "08", "l": "Gökyüzünü tutmak", "t": "Gökyüzünü tutmak. Ellerin karnının önünde, avuçların yukarı bakıyor. Nefes alırken avuçlarını göğsünden geçirip başının üstüne it ve uzan. Nefes verirken kollarını yanlardan aşağı indir."}, {"k": "09", "l": "Okçu", "t": "Okçu. Ayaklarını geniş aç ve at duruşunda çömel. Nefes alırken bir kolunu yana uzat, işaret parmağın yukarıda. Diğer elin yayı gerer gibi omzuna çekilsin. Nefes verirken ortada topla. Her nefeste taraf değiştir."}, {"k": "10", "l": "Göğü ve yeri ayırmak", "t": "Göğü ve yeri ayırmak. Nefes alırken bir avucun başının üstünden gökyüzüne itsin, diğeri kalçanın yanından yere bastırsın. Nefes verirken ellerin karnında buluşsun. Her nefeste taraf değiştir."}, {"k": "11", "l": "Bulut elleri", "t": "Bulut elleri. Ağırlığını yavaşça bir bacağından diğerine aktar. Üstteki elin yüz hizasında bir bulut gibi süzülsün, alttaki elin karın hizasında. Gözlerin üstteki eli izlesin."}, {"k": "12", "l": "Yeleyi ayırmak", "t": "Yeleyi ayırmak. Ellerinle bir top tutar gibi bir tarafta topla. Ağırlığını açılan yöne aktarırken üstteki kolun çapraz yukarı açılsın, alttaki elin kalçanın yanına insin. Her nefeste taraf değiştir."}, {"k": "13", "l": "Altın horoz", "t": "Altın horoz. Ağırlığını bir bacağına ver. Nefes alırken karşı dizini ve aynı taraftaki elini yukarı kaldır, diğer elin aşağı bastırsın. Nefes verirken indir. Gözlerini sabit bir noktaya ver. Her nefeste taraf değiştir."}, {"k": "14", "l": "Kapanış", "t": "Kapanış. Nefes alırken kollarını yanlardan geniş bir yay çizerek başının üstüne kaldır. Nefes verirken avuçlarını yüzünün önünden aşağı indir ve göbeğinin altında birleştir. Son nefeste gözlerini kapat."}, {"k": "s02", "l": "Sıradaki: Boyun", "t": "Sıradaki: Boyun gevşetme."}, {"k": "s03", "l": "Sıradaki: Omuz", "t": "Sıradaki: Omuz çevirme."}, {"k": "s04", "l": "Sıradaki: Kalça", "t": "Sıradaki: Kalça çemberleri."}, {"k": "s05", "l": "Sıradaki: Diz", "t": "Sıradaki: Diz çemberleri."}, {"k": "s06", "l": "Sıradaki: Gövde", "t": "Sıradaki: Gövde döndürme."}, {"k": "s07", "l": "Sıradaki: Başlangıç", "t": "Sıradaki: Başlangıç hareketi."}, {"k": "s08", "l": "Sıradaki: Gökyüzü", "t": "Sıradaki: Gökyüzünü tutmak."}, {"k": "s09", "l": "Sıradaki: Okçu", "t": "Sıradaki: Okçu."}, {"k": "s10", "l": "Sıradaki: Gök ve yer", "t": "Sıradaki: Göğü ve yeri ayırmak."}, {"k": "s11", "l": "Sıradaki: Bulut elleri", "t": "Sıradaki: Bulut elleri."}, {"k": "s12", "l": "Sıradaki: Yele", "t": "Sıradaki: Yeleyi ayırmak."}, {"k": "s13", "l": "Sıradaki: Altın horoz", "t": "Sıradaki: Altın horoz."}, {"k": "s14", "l": "Sıradaki: Kapanış", "t": "Sıradaki: Kapanış."}, {"k": "devam", "l": "Devam", "t": "Devam ediyoruz."}, {"k": "99", "l": "Bitiş", "t": "Program tamamlandı. Sevgin ve enerjin bol olsun."}];
+const KEY='svebo-rec-done';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sec=k=>k==='00'?'Karşılama':/^\d+$/.test(k)&&k!=='99'?'Hareket anlatımları':k[0]==='s'?'Sıradaki hareket duyuruları':'Devam ve bitiş';
+function draw(){
+  let last='',h='';
+  R.forEach(r=>{const s=sec(r.k);if(s!==last){h+=`<h2>${s}</h2>`;last=s}
+    h+=`<div class="card ${done[r.k]?'done':''}"><button class="ck" data-k="${esc(r.k)}" aria-pressed="${!!done[r.k]}" aria-label="${esc(r.k)} kaydedildi">${done[r.k]?'✓':''}</button><div><div class="meta"><span class="file">${esc(r.k)}.wav</span><span class="lab">${esc(r.l)}</span></div><p class="txt">${esc(r.t)}</p></div></div>`});
+  document.getElementById('list').innerHTML=h;
+  const n=R.filter(r=>done[r.k]).length;
+  document.getElementById('cnt').textContent=n+' / '+R.length;
+  document.getElementById('bar').style.width=(n/R.length*100)+'%';
+}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+document.getElementById('list').addEventListener('click',e=>{const b=e.target.closest('.ck');if(!b)return;const k=b.dataset.k;done[k]=!done[k];save();draw()});
+document.getElementById('reset').addEventListener('click',()=>{done={};save();draw()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',R.map(r=>({'Dosya':r.k+'.wav','Satır':r.l,'Metin':r.t,'Kaydedildi':done[r.k]?'Evet':'Hayır'}))));
+draw();
+}
+</script>
+</body>
+</html>
